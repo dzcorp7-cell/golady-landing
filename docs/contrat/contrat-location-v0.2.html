@@ -164,6 +164,22 @@ table.etat .totrow td{background:var(--accent-soft);font-weight:600}
 .rettab2 tr.totrow td{background:var(--accent-soft);font-weight:600}
 .paraphe{font-family:var(--ui);font-size:8pt;color:var(--muted);margin-top:4mm;display:flex;justify-content:flex-end;gap:6mm;border-top:.5pt solid var(--rule-soft);padding-top:1.5mm}
 .paraphe .ln{border-bottom:.6pt dotted var(--ink);min-width:22mm;display:inline-block}
+.dpanels{display:grid;grid-template-columns:1fr 1fr;gap:5mm;margin-top:1mm}
+.dpanel{border:.6pt solid var(--rule);display:flex;flex-direction:column}
+.dhead{background:var(--accent-soft);font-family:var(--ui);font-weight:700;font-size:8.3pt;padding:1.3mm 2.5mm;display:flex;justify-content:space-between;border-bottom:.6pt solid var(--rule)}
+.dhead .ar{font-family:var(--ar);font-weight:500;color:var(--muted)}
+.dbody{padding:1.8mm 2.5mm;font-family:var(--ui);font-size:8pt;display:flex;flex-direction:column;gap:1.5mm}
+.dsub{font-size:8pt;font-variant-numeric:tabular-nums}
+.dcar{width:100%;max-height:32mm;display:block;margin:0 auto}
+.dleg{font-size:7.5pt;color:var(--muted);line-height:1.5}
+.dtab{width:100%;border-collapse:collapse;font-size:7.8pt}
+.dtab th,.dtab td{border:.5pt solid var(--rule);padding:1.5mm 1.5mm;text-align:left}
+.dtab th{background:var(--accent-soft);font-weight:600;font-size:7.3pt;padding:.8mm 1.5mm}
+.dtab td:first-child,.dtab th:first-child{width:7mm;text-align:center}
+.dcert{font-size:7.5pt;line-height:1.55}
+.dsigline{display:flex;gap:4mm;font-size:7.8pt;border-top:.8pt solid var(--ink);padding-top:1.6mm;margin-top:1mm}
+.dsigline .s{flex:1}
+.dsigline .ln{border-bottom:.5pt dotted var(--ink);display:inline-block;min-width:18mm}
 @page{size:A4;margin:0}
 @media print{
   body{background:#fff;padding:0}
@@ -271,32 +287,50 @@ table.etat .totrow td{background:var(--accent-soft);font-weight:600}
 </table>
 </div>
 
-<h2><span>Dégâts — marquer sur le schéma</span><span class="ar">الأضرار — تُعلَّم على الرسم</span></h2>
-<div class="svgbox">
-  <svg viewBox="0 0 440 150" class="bigcar" aria-label="schéma du véhicule : vue de dessus et de profil">
-    <!-- vue de dessus -->
-    <rect x="20" y="38" width="250" height="74" rx="30" fill="none" stroke="#5f584e" stroke-width="1.2"/>
-    <path d="M70 46 Q95 60 175 60 Q230 60 250 48" fill="none" stroke="#5f584e" stroke-width=".8"/>
-    <path d="M70 104 Q95 90 175 90 Q230 90 250 102" fill="none" stroke="#5f584e" stroke-width=".8"/>
-    <rect x="95" y="60" width="105" height="30" rx="8" fill="none" stroke="#5f584e" stroke-width=".8"/>
-    <line x1="147" y1="60" x2="147" y2="90" stroke="#5f584e" stroke-width=".8"/>
-    <rect x="46" y="28" width="28" height="11" rx="2" fill="#fff" stroke="#5f584e"/><rect x="216" y="28" width="28" height="11" rx="2" fill="#fff" stroke="#5f584e"/>
-    <rect x="46" y="111" width="28" height="11" rx="2" fill="#fff" stroke="#5f584e"/><rect x="216" y="111" width="28" height="11" rx="2" fill="#fff" stroke="#5f584e"/>
-    <text x="4" y="78" font-size="9" fill="#5f584e" font-family="sans-serif">AV</text><text x="274" y="78" font-size="9" fill="#5f584e" font-family="sans-serif">AR</text>
-    <text x="120" y="79" font-size="8" fill="#9a9284" font-family="sans-serif">dessus</text>
-    <!-- vue de profil -->
-    <path d="M300 104 L300 78 Q303 60 328 57 L352 50 Q372 40 398 42 L420 44 Q430 52 430 70 L430 104 Z" fill="none" stroke="#5f584e" stroke-width="1.2"/>
-    <path d="M330 57 L350 52 L392 52 L402 70 L330 70 Z" fill="none" stroke="#5f584e" stroke-width=".8"/>
-    <circle cx="328" cy="104" r="12" fill="#fff" stroke="#5f584e"/><circle cx="406" cy="104" r="12" fill="#fff" stroke="#5f584e"/>
-    <text x="352" y="122" font-size="8" fill="#9a9284" font-family="sans-serif">profil</text>
-  </svg>
-  <div class="leg">Marquer : <b>R</b> rayure · <b>B</b> bosse · <b>E</b> éclat · <b>C</b> cassé &nbsp;·&nbsp; Photos horodatées prises : ☐ départ ☐ retour<br>Observations : ______________________________________________________________________________</div>
-</div>
-
-<h2><span>Signatures au retour</span><span class="ar">الإمضاء عند الرجوع</span></h2>
-<div class="sig" style="margin-top:1mm">
-  <div style="min-height:56mm;border:.6pt solid var(--rule);border-top:1pt solid var(--ink);padding:1.6mm 2.5mm"><b>Le locataire · <span class="ar" style="display:inline">المستأجر</span></b>État accepté · signature et empreinte · <span class="ar">الإمضاء والبصمة</span></div>
-  <div style="min-height:56mm;border:.6pt solid var(--rule);border-top:1pt solid var(--ink);padding:1.6mm 2.5mm"><b>Pour l'agence · <span class="ar" style="display:inline">عن الوكالة</span></b>Signature et cachet · <span class="ar">إمضاء وختم الوكالة</span></div>
+<h2><span>5 · Dégâts — état au départ et au retour</span><span class="ar">5 · الأضرار — الحالة عند الانطلاق والرجوع</span></h2>
+<div class="dpanels">
+  <div class="dpanel">
+    <div class="dhead"><span>État au départ</span><span class="ar">عند الانطلاق</span></div>
+    <div class="dbody">
+      <div class="dsub">Le ____/____/2026 à ____h____ · compteur ___________ km</div>
+      <svg class="dcar" viewBox="0 0 280 92" aria-label="schéma véhicule vue de dessus, départ">
+      <rect x="22" y="22" width="200" height="48" rx="20" fill="none" stroke="#5f584e" stroke-width="1"/>
+      <path d="M62 29 Q90 40 150 40 Q196 40 210 30" fill="none" stroke="#5f584e" stroke-width=".6"/>
+      <path d="M62 63 Q90 52 150 52 Q196 52 210 62" fill="none" stroke="#5f584e" stroke-width=".6"/>
+      <rect x="80" y="32" width="86" height="28" rx="7" fill="none" stroke="#5f584e" stroke-width=".7"/><line x1="123" y1="32" x2="123" y2="60" stroke="#5f584e" stroke-width=".7"/>
+      <rect x="44" y="15" width="24" height="9" rx="2" fill="#fff" stroke="#5f584e"/><rect x="178" y="15" width="24" height="9" rx="2" fill="#fff" stroke="#5f584e"/>
+      <rect x="44" y="68" width="24" height="9" rx="2" fill="#fff" stroke="#5f584e"/><rect x="178" y="68" width="24" height="9" rx="2" fill="#fff" stroke="#5f584e"/>
+      <text x="4" y="49" font-size="8" fill="#5f584e" font-family="sans-serif">AV</text><text x="226" y="49" font-size="8" fill="#5f584e" font-family="sans-serif">AR</text>
+      <text x="118" y="12" font-size="7" fill="#9a9284" font-family="sans-serif">G</text><text x="118" y="88" font-size="7" fill="#9a9284" font-family="sans-serif">D</text>
+    </svg>
+      <div class="dleg">Marquer et <b>numéroter</b> chaque défaut : <b>R</b> rayure · <b>B</b> bosse · <b>E</b> éclat · <b>C</b> cassé</div>
+      <table class="dtab"><tr><th>N°</th><th>Emplacement</th><th>Type</th><th>Taille</th></tr>
+        <tr><td>1</td><td></td><td></td><td></td></tr><tr><td>2</td><td></td><td></td><td></td></tr><tr><td>3</td><td></td><td></td><td></td></tr></table>
+      <div class="dcert"><span class="box"></span> Le locataire reconnaît l'état ci-dessus ; <b>aucun autre défaut</b> que ceux marqués. &nbsp; Photos datées prises <span class="box"></span> nombre : _____</div>
+      <div class="dsigline"><span class="s">Locataire <span class="ln"></span></span><span class="s">Agence <span class="ln"></span></span></div>
+    </div>
+  </div>
+  <div class="dpanel">
+    <div class="dhead"><span>État au retour</span><span class="ar">عند الرجوع</span></div>
+    <div class="dbody">
+      <div class="dsub">Le ____/____/2026 à ____h____ · compteur ___________ km</div>
+      <svg class="dcar" viewBox="0 0 280 92" aria-label="schéma véhicule vue de dessus, retour">
+      <rect x="22" y="22" width="200" height="48" rx="20" fill="none" stroke="#5f584e" stroke-width="1"/>
+      <path d="M62 29 Q90 40 150 40 Q196 40 210 30" fill="none" stroke="#5f584e" stroke-width=".6"/>
+      <path d="M62 63 Q90 52 150 52 Q196 52 210 62" fill="none" stroke="#5f584e" stroke-width=".6"/>
+      <rect x="80" y="32" width="86" height="28" rx="7" fill="none" stroke="#5f584e" stroke-width=".7"/><line x1="123" y1="32" x2="123" y2="60" stroke="#5f584e" stroke-width=".7"/>
+      <rect x="44" y="15" width="24" height="9" rx="2" fill="#fff" stroke="#5f584e"/><rect x="178" y="15" width="24" height="9" rx="2" fill="#fff" stroke="#5f584e"/>
+      <rect x="44" y="68" width="24" height="9" rx="2" fill="#fff" stroke="#5f584e"/><rect x="178" y="68" width="24" height="9" rx="2" fill="#fff" stroke="#5f584e"/>
+      <text x="4" y="49" font-size="8" fill="#5f584e" font-family="sans-serif">AV</text><text x="226" y="49" font-size="8" fill="#5f584e" font-family="sans-serif">AR</text>
+      <text x="118" y="12" font-size="7" fill="#9a9284" font-family="sans-serif">G</text><text x="118" y="88" font-size="7" fill="#9a9284" font-family="sans-serif">D</text>
+    </svg>
+      <div class="dleg">Entourer les <b>défauts nouveaux</b> (absents au départ) : à la charge du locataire.</div>
+      <table class="dtab"><tr><th>N°</th><th>Défaut nouveau — emplacement</th><th>Type</th><th>Taille</th></tr>
+        <tr><td>1</td><td></td><td></td><td></td></tr><tr><td>2</td><td></td><td></td><td></td></tr><tr><td>3</td><td></td><td></td><td></td></tr></table>
+      <div class="dcert"><span class="box"></span> Défauts nouveaux relevés ci-dessus et acceptés. &nbsp; Photos datées prises <span class="box"></span> nombre : _____</div>
+      <div class="dsigline"><span class="s">Locataire <span class="ln"></span></span><span class="s">Agence <span class="ln"></span></span></div>
+    </div>
+  </div>
 </div>
 </section>
 
