@@ -168,10 +168,12 @@ table.etat .totrow td{background:var(--accent-soft);font-weight:600}
 .dpanel{border:.6pt solid var(--rule);display:flex;flex-direction:column}
 .dhead{background:var(--accent-soft);font-family:var(--ui);font-weight:700;font-size:8.3pt;padding:1.3mm 2.5mm;display:flex;justify-content:space-between;border-bottom:.6pt solid var(--rule)}
 .dhead .ar{font-family:var(--ar);font-weight:500;color:var(--muted)}
-.dbody{padding:1.8mm 2.5mm;font-family:var(--ui);font-size:8pt;display:flex;flex-direction:column;gap:1.5mm}
+.dbody{padding:2.2mm 2.8mm;font-family:var(--ui);font-size:8.3pt;display:flex;flex-direction:column;gap:2.4mm}
 .dsub{font-size:8pt;font-variant-numeric:tabular-nums}
-.dcar{width:100%;max-height:32mm;display:block;margin:0 auto}
-.dleg{font-size:7.5pt;color:var(--muted);line-height:1.5}
+.dcar{width:100%;max-height:40mm;display:block;margin:0 auto}
+.dleg{font-size:7.6pt;color:var(--muted);line-height:1.5}
+.dobs{font-size:8pt;line-height:2.1;color:var(--muted)}
+.dobs b{color:var(--ink)}
 .dtab{width:100%;border-collapse:collapse;font-size:7.8pt}
 .dtab th,.dtab td{border:.5pt solid var(--rule);padding:1.5mm 1.5mm;text-align:left}
 .dtab th{background:var(--accent-soft);font-weight:600;font-size:7.3pt;padding:.8mm 1.5mm}
@@ -292,7 +294,7 @@ table.etat .totrow td{background:var(--accent-soft);font-weight:600}
   <div class="dpanel">
     <div class="dhead"><span>État au départ</span><span class="ar">عند الانطلاق</span></div>
     <div class="dbody">
-      <div class="dsub">Le ____/____/2026 à ____h____ · compteur ___________ km</div>
+      <div class="dsub">Le ____/____/2026 à ____h____</div>
       <svg class="dcar" viewBox="0 0 280 92" aria-label="schéma véhicule vue de dessus, départ">
       <rect x="22" y="22" width="200" height="48" rx="20" fill="none" stroke="#5f584e" stroke-width="1"/>
       <path d="M62 29 Q90 40 150 40 Q196 40 210 30" fill="none" stroke="#5f584e" stroke-width=".6"/>
@@ -303,17 +305,15 @@ table.etat .totrow td{background:var(--accent-soft);font-weight:600}
       <text x="4" y="49" font-size="8" fill="#5f584e" font-family="sans-serif">AV</text><text x="226" y="49" font-size="8" fill="#5f584e" font-family="sans-serif">AR</text>
       <text x="118" y="12" font-size="7" fill="#9a9284" font-family="sans-serif">G</text><text x="118" y="88" font-size="7" fill="#9a9284" font-family="sans-serif">D</text>
     </svg>
-      <div class="dleg">Marquer et <b>numéroter</b> chaque défaut : <b>R</b> rayure · <b>B</b> bosse · <b>E</b> éclat · <b>C</b> cassé</div>
-      <table class="dtab"><tr><th>N°</th><th>Emplacement</th><th>Type</th><th>Taille</th></tr>
-        <tr><td>1</td><td></td><td></td><td></td></tr><tr><td>2</td><td></td><td></td><td></td></tr><tr><td>3</td><td></td><td></td><td></td></tr></table>
-      <div class="dcert"><span class="box"></span> Le locataire reconnaît l'état ci-dessus ; <b>aucun autre défaut</b> que ceux marqués. &nbsp; Photos datées prises <span class="box"></span> nombre : _____</div>
-      <div class="dsigline"><span class="s">Locataire <span class="ln"></span></span><span class="s">Agence <span class="ln"></span></span></div>
+      <div class="dleg">Marquer les défauts : <b>R</b> rayure · <b>B</b> bosse · <b>E</b> éclat · <b>C</b> cassé</div>
+      <div class="dobs"><b>Observations</b><br>________________________________________<br>________________________________________<br>________________________________________<br>________________________________________</div>
+      <div class="dcert"><b>Photos datées prises</b> (4 faces + intérieur) <span class="box"></span></div>
     </div>
   </div>
   <div class="dpanel">
     <div class="dhead"><span>État au retour</span><span class="ar">عند الرجوع</span></div>
     <div class="dbody">
-      <div class="dsub">Le ____/____/2026 à ____h____ · compteur ___________ km</div>
+      <div class="dsub">Le ____/____/2026 à ____h____</div>
       <svg class="dcar" viewBox="0 0 280 92" aria-label="schéma véhicule vue de dessus, retour">
       <rect x="22" y="22" width="200" height="48" rx="20" fill="none" stroke="#5f584e" stroke-width="1"/>
       <path d="M62 29 Q90 40 150 40 Q196 40 210 30" fill="none" stroke="#5f584e" stroke-width=".6"/>
@@ -325,10 +325,8 @@ table.etat .totrow td{background:var(--accent-soft);font-weight:600}
       <text x="118" y="12" font-size="7" fill="#9a9284" font-family="sans-serif">G</text><text x="118" y="88" font-size="7" fill="#9a9284" font-family="sans-serif">D</text>
     </svg>
       <div class="dleg">Entourer les <b>défauts nouveaux</b> (absents au départ) : à la charge du locataire.</div>
-      <table class="dtab"><tr><th>N°</th><th>Défaut nouveau — emplacement</th><th>Type</th><th>Taille</th></tr>
-        <tr><td>1</td><td></td><td></td><td></td></tr><tr><td>2</td><td></td><td></td><td></td></tr><tr><td>3</td><td></td><td></td><td></td></tr></table>
-      <div class="dcert"><span class="box"></span> Défauts nouveaux relevés ci-dessus et acceptés. &nbsp; Photos datées prises <span class="box"></span> nombre : _____</div>
-      <div class="dsigline"><span class="s">Locataire <span class="ln"></span></span><span class="s">Agence <span class="ln"></span></span></div>
+      <div class="dobs"><b>Observations</b><br>________________________________________<br>________________________________________<br>________________________________________<br>________________________________________</div>
+      <div class="dcert"><b>Photos datées prises</b> (4 faces + intérieur) <span class="box"></span></div>
     </div>
   </div>
 </div>
